@@ -123,7 +123,8 @@ pub async fn github_callback(
     jsonwebtoken::encode(
         &jsonwebtoken::Header::default(),
         &user,
-        &EncodingKey::from_secret(auth.jwt_secret.as_bytes()),
+        &EncodingKey::from_secret(auth.jwt_secret.as_bytes())
+            .map_err(|_| StatusCode::BAD_REQUEST)?,
     )
     .map_err(|e| {
         tracing::error!("failed to sign user with jwt key: {e:?}");

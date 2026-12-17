@@ -16,7 +16,7 @@ use self::handlers::{github_callback, github_login};
 pub fn user_from(token: &str, state: &AppState) -> Option<User> {
     jsonwebtoken::decode(
         token,
-        &DecodingKey::from_secret(state.auth.jwt_secret.as_bytes()),
+        &DecodingKey::from_secret(state.auth.jwt_secret.as_bytes()).ok()?,
         &Validation::default(),
     )
     .ok()
